@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Luke Study</title>
+  <meta name="description" content="A 22-day group study of the Gospel of Luke, December 4–25, 2026. Read, explore each passage, take private notes, and finish with a quiz.">
+  <meta property="og:title" content="The Luke Study">
+  <meta property="og:description" content="Read the whole Gospel of Luke in 22 sessions, December 4 to Christmas Day. Study guide, private notes, and a final quiz.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f5efe3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238c2f1c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f5efe3'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <script>
+    // Apply saved theme and text size before first paint (avoids a flash).
+    (function () {
+      try {
+        var p = JSON.parse(localStorage.getItem('lukeStudy.prefs.v1') || '{}');
+        var theme = p.theme || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        if (p.textSize) document.documentElement.style.setProperty('--text-scale', p.textSize);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to reading</a>
+  <div class="app" id="app">
+    <header class="topbar">
+      <button class="icon-btn" id="toggle-rail" type="button" aria-controls="rail" aria-expanded="true" title="Show or hide the contents rail">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <span class="sr-only">Contents</span>
+      </button>
+      <a class="brand" href="#/">The Luke Study</a>
+      <span class="topbar-spacer"></span>
+      <div class="tools" role="group" aria-label="Reading settings">
+        <button class="tool-btn" id="text-smaller" type="button" title="Smaller text">A<span class="small">−</span></button>
+        <button class="tool-btn" id="text-larger" type="button" title="Larger text">A<span class="small">+</span></button>
+        <button class="tool-btn" id="toggle-theme" type="button" title="Switch between light and dark">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 1.6v10.8a5.4 5.4 0 0 1 0-10.8z" fill="currentColor"/></svg>
+          <span id="theme-label">Dark</span>
+        </button>
+        <button class="tool-btn" id="toggle-notes" type="button" aria-controls="notes-panel" aria-expanded="true" title="Show or hide your notes">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z M12 3v3h3 M7.5 10h5 M7.5 13h5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg>
+          Notes
+        </button>
+      </div>
+    </header>
+
+    <nav class="rail" id="rail" aria-label="Contents"></nav>
+
+    <main class="main" id="main" tabindex="-1"></main>
+
+    <aside class="notes-panel" id="notes-panel" aria-label="My notes for this page"></aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:2rem;font-family:Georgia,serif">The Luke Study needs JavaScript turned on.</p></noscript>
+
+  <script src="js/config.js?v=1"></script>
+  <script src="js/core.js?v=1"></script>
+  <script src="js/data/sessions-a.js?v=1"></script>
+  <script src="js/data/sessions-b.js?v=1"></script>
+  <script src="js/data/quiz.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
